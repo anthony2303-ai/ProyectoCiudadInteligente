@@ -1,20 +1,22 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include "IEntidad.h"
-#include "IProductor.h"
-#include "IConsumidor.h"
+#include "Distrito.h"
 using namespace std;
+
+//Principio de Abierto/Cerrado (O)SOLID (OCP)
+//El gestor esta cerrado a la modificacion (no lo tocamos para agregar nuevas entidades)
+//Pero esta abierto a la extension (podemos agregar infinitas entidades que hereden directa o indirectamente a IEntidad)
 
 class GestorCiudad //NO se relaciona pq no produce ni consume, solo gestiona
 {
 private:
-	vector<shared_ptr<IEntidad>> entidades;
+	vector<shared_ptr<Distrito>> distritos;
 	int turnoActual;
-	void mostrarBalance(double prod, double cons) const; //Ley de Demeter
+	//void mostrarBalance(double prod, double cons) const; //Ley de Demeter
 public:
 	GestorCiudad();
-	void agregarEntidad(shared_ptr<IEntidad> nuevaEntidad);
+	void agregarDistrito(shared_ptr<Distrito> nuevoDistrito);
 	void procesarTurno();
 
 };

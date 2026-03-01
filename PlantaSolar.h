@@ -2,6 +2,10 @@
 #include "EntidadBase.h"
 #include "IProductor.h"
 using namespace std;
+
+//Principio de sustitucion de Liskov (L)SOLID (LSP)
+//La planta solar se puede hacer pasar (sustituir) a IEntidad en cualquier parte del programa sin que este se rompa
+//IEntidad -> IProductor -> PlantaSolar
 class PlantaSolar : public EntidadBase, public IProductor
 {
 private:
