@@ -16,7 +16,9 @@ void GestorCiudad::procesarTurno() {
 		/*cout << left << setw(20) << e->getNombre() << " | " << e->getDetalleEstado() << "\n";
 		//left setw = mejorar la interfaz
 		//Aca vamos a usar dynamic_cast para identificar capacidades en tiempo de ejecucion
-		auto p = dynamic_cast<IProductor*>(e.get());
+		auto p = dynamic_cast<IProductor*>(e.get());//e.get() convierte el shared_ptr<IEntidad> a IEntidad* para el dynamic_cast
+		//dynamic_cast verifica si el objeto apuntado por e es un IProductor, si lo es devuelve un puntero a IProductor, sino devuelve nullptr
+
 		if (p) prodTotal += p->producirEnergia();
 
 		auto c = dynamic_cast<IConsumidor*>(e.get());
