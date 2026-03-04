@@ -1,15 +1,29 @@
 #include "Distrito.h"
+#include "CentralEmergencias.h"
 #include "IProductor.h"
 #include "IConsumidor.h"
 #include <iostream>
 
 using namespace std;
 
-Distrito::Distrito(string n) : nombre(n) {}
+Distrito::Distrito(string n) : nombre(n), centralAsignada(nullptr) {}
 
 void Distrito::agregarEdificio(shared_ptr<IEntidad> edificio) {
 	edificios.push_back(edificio);
 }
+
+void Distrito::setCentral(shared_ptr<CentralEmergencias> c) {
+	this->centralAsignada = c;
+}
+
+void Distrito::generarAlerta(string causa) {
+	if (centralAsignada) {
+		//Dependencia mutua en accion:
+		centralAsignada->recibirAlerta("Emergencia en " + nombre + "Causa: " + causa);
+	}
+}
+
+
 
 double Distrito::obtenerProduccionTotal() const {
 
@@ -42,3 +56,5 @@ void Distrito::mostrarReporteDistrito() const {
 		
 	}
 }
+
+

@@ -2,6 +2,7 @@
 #include <vector>
 #include <memory>
 #include "Distrito.h"
+#include "CentralEmergencias.h"
 using namespace std;
 
 //Principio de Abierto/Cerrado (O)SOLID (OCP)
@@ -13,9 +14,11 @@ class GestorCiudad //NO se relaciona pq no produce ni consume, solo gestiona
 private:
 	vector<shared_ptr<Distrito>> distritos;
 	int turnoActual;
-	//void mostrarBalance(double prod, double cons) const; //Ley de Demeter
+	shared_ptr<CentralEmergencias> centralUrbana;
+	//La central del gestor como tal
 public:
-	GestorCiudad();
+	//Principio KISS: Solo vamos a inicializar lo mas basico
+	GestorCiudad(shared_ptr<CentralEmergencias> central);
 	void agregarDistrito(shared_ptr<Distrito> nuevoDistrito);
 	void procesarTurno();
 

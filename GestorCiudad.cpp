@@ -2,10 +2,13 @@
 #include <iostream>
 #include <iomanip>
 
-GestorCiudad::GestorCiudad() : turnoActual(0) {}
+GestorCiudad::GestorCiudad(shared_ptr<CentralEmergencias> central) : turnoActual(0), centralUrbana(central) {}
 
 void GestorCiudad::agregarDistrito(shared_ptr<Distrito> nuevaDistrito) {
 	distritos.push_back(nuevaDistrito); //Mueve el dato al ultimo espacio del vector
+	//Principio de inversion de contro: El motor vincula al distrito
+	//una central de emergencias
+	nuevaDistrito->setCentral(centralUrbana);
 }
 
 void GestorCiudad::procesarTurno() {
@@ -23,10 +26,15 @@ void GestorCiudad::procesarTurno() {
 
 		auto c = dynamic_cast<IConsumidor*>(e.get());
 		if (c) consTotal += c->consumirEnergia();*/
+		
 
 		dist->mostrarReporteDistrito();
 		prodTotal += dist->obtenerProduccionTotal();
 		consTotal += dist->obtenerConsumoTotal();
+		if (consTotal > prodTotal) {
+			dist->generarAlerta("Deficit energetico critico");
+			centralUrbana->realizarInspeccion(dist);
+		}
 	}
 	cout << "----------------------------------\n";
 	cout << "Reporte Global de la ciudad por distrito\n";
@@ -34,9 +42,8 @@ void GestorCiudad::procesarTurno() {
 	cout << "Energia consumida: " << consTotal << "kw\n";
 	cout << "Balance: " << (prodTotal - consTotal) << "kw\n";
 	cout << "-----------------------------------\n";
-}
+	//Logica de alerta: si hay
 
-/*void GestorCiudad::mostrarBalance(double prod, double cons) const {
-	cout << "BALANCE: Prod: " << prod << "kw | Cons: " << cons
-		<< "kw | Estado: " << (prod >= cons ? "ESTABLE" : "CRITICO") << endl;
-}*/
+	
+
+}

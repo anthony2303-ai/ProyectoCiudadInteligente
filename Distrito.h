@@ -4,16 +4,30 @@
 #include "IEntidad.h"
 #include <string>
 
+#include "IEntidad.h"
+//FOWARD DECLARATION
+//Resolvemos la DEPENDENCIA MUTUA. No incluimos los .h para evitar
+//Recursividad infinita, solo avisamos que hay una clase que existe 
+//y puede resolver algun problema pero solo cuando la nesesitmaos
+//(YAGNI)
+
 using namespace std;
+
+class CentralEmergencias;
 
 class Distrito{
 
 private:
 	string nombre;
 	vector<shared_ptr<IEntidad>> edificios;
+
+	//El distrito tiene una referencia a la central (Agregacion)
+	shared_ptr<CentralEmergencias> centralAsignada;
 public:
 	Distrito(string n);
 	void agregarEdificio(shared_ptr<IEntidad> edificio);
+
+	void setCentral(shared_ptr<CentralEmergencias> c);
 
 	//Ley de Demeter: el gestor no pide la lista de efificios
 	//pide los totales directamente al distrito
@@ -22,6 +36,9 @@ public:
 
 	string getNombre() const;
 	void mostrarReporteDistrito() const;
+
+	//Dispara la comunicacion hacia la central
+	void generarAlerta(string causa);
 
 };
 
