@@ -5,6 +5,7 @@
 #include <string>
 
 #include "IEntidad.h"
+#include "IEstrategiaEnergia.h"
 //FOWARD DECLARATION
 //Resolvemos la DEPENDENCIA MUTUA. No incluimos los .h para evitar
 //Recursividad infinita, solo avisamos que hay una clase que existe 
@@ -23,6 +24,7 @@ private:
 
 	//El distrito tiene una referencia a la central (Agregacion)
 	shared_ptr<CentralEmergencias> centralAsignada;
+	shared_ptr<IEstrategiaEnergia> delegadoEnergia;
 public:
 	Distrito(string n);
 	void agregarEdificio(shared_ptr<IEntidad> edificio);
@@ -40,5 +42,15 @@ public:
 	//Dispara la comunicacion hacia la central
 	void generarAlerta(string causa);
 
+	//Generamos los metodos para delegar el contorl de la energia
+	void setDelegado(shared_ptr<IEstrategiaEnergia> del) {
+		delegadoEnergia = del;
+	}
+
+	void gestionarEnergia() {
+		if (delegadoEnergia) {
+			delegadoEnergia->ejecutarAccion(this);
+		}
+	}
 };
 

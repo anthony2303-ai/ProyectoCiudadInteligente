@@ -1,6 +1,7 @@
 #include "GestorCiudad.h"
 #include <iostream>
 #include <iomanip>
+#include "DeficitRecursoException.h"
 
 GestorCiudad::GestorCiudad(shared_ptr<CentralEmergencias> central) : turnoActual(0), centralUrbana(central) {}
 
@@ -12,9 +13,17 @@ void GestorCiudad::agregarDistrito(shared_ptr<Distrito> nuevaDistrito) {
 }
 
 void GestorCiudad::procesarTurno() {
+	
 	turnoActual++;
 	double prodTotal = 0, consTotal = 0;
 	cout << "\n TURNO " << turnoActual << "\n";
+
+	cout << "----------------------------------\n";
+	cout << "Reporte Global de la ciudad por distrito\n";
+	cout << "Energia generada: " << prodTotal << "kw\n";
+	cout << "Energia consumida: " << consTotal << "kw\n";
+	cout << "Balance: " << (prodTotal - consTotal) << "kw\n";
+	cout << "-----------------------------------\n";
 	for (auto& dist : distritos) { // Con el & verifica las entidades con la memoria
 		/*cout << left << setw(20) << e->getNombre() << " | " << e->getDetalleEstado() << "\n";
 		//left setw = mejorar la interfaz
@@ -34,16 +43,13 @@ void GestorCiudad::procesarTurno() {
 		if (consTotal > prodTotal) {
 			dist->generarAlerta("Deficit energetico critico");
 			centralUrbana->realizarInspeccion(dist);
+			throw new DeficitRecursoException(dist->getNombre(), consTotal - prodTotal);
 		}
 	}
-	cout << "----------------------------------\n";
-	cout << "Reporte Global de la ciudad por distrito\n";
-	cout << "Energia generada: " << prodTotal << "kw\n";
-	cout << "Energia consumida: " << consTotal << "kw\n";
-	cout << "Balance: " << (prodTotal - consTotal) << "kw\n";
-	cout << "-----------------------------------\n";
-	//Logica de alerta: si hay
-
+	
+	
+	
+	
 	
 
 }
