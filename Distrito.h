@@ -6,6 +6,7 @@
 
 #include "IEntidad.h"
 #include "IEstrategiaEnergia.h"
+#include <sstream> // Es el encargado de la lectura de archivos
 //FOWARD DECLARATION
 //Resolvemos la DEPENDENCIA MUTUA. No incluimos los .h para evitar
 //Recursividad infinita, solo avisamos que hay una clase que existe 
@@ -52,5 +53,17 @@ public:
 			delegadoEnergia->ejecutarAccion(this);
 		}
 	}
+
+	//Principio de responsabilidad unica
+	//El distrito tiene la resp de reportar los datos
+	//La entidad no deberia reportar los datos por si mismo
+	//Para eso hay una cadena de responsabilidades
+	//PISTA: Si no existen el distrito, no existirian los edificios
+	void guardarReporteTexto(string nombreArchivo) const;
+
+	void guardarReporteBinario(string nombreArchivo) const;
+
+	void cargarDesdeTexto(string nombreArchivo);
+	void cargarDesdeBinario(string nombreArchivo);
 };
 

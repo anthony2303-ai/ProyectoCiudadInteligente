@@ -14,5 +14,7 @@ public:
 	EdificioResidencial(string n, double base, int hab);
 	double consumirEnergia() override;
 	string getDetalleEstado() const override;
+	void serializarTexto(ostream& os) const override;
+	void serializarBinario(ofstream& os) const override;
 };
 

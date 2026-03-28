@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <fstream>//Archivos
 
 using namespace std;
 
@@ -13,4 +14,14 @@ public:
 	virtual ~IEntidad() = default;
 	virtual string getNombre() const = 0;
 	virtual string getDetalleEstado() const = 0;
+
+	//Persistencia: 
+	//1. Flujos de texto (reportes)
+	virtual void serializarTexto(ostream& os) const = 0; 
+
+	//2. Flujos binarios (Guardar datos planos)
+	virtual void serializarBinario(ofstream& os) const = 0;
+
+
+
 };
